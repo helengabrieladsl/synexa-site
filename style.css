@@ -1,0 +1,163 @@
+/* ==========================
+   ESTILIZAÇÃO BASE
+========================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: #463c95;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* ==========================
+   CONTAINER PRINCIPAL
+========================== */
+.container {
+  width: 100%;
+  max-width: 500px; /* limite de largura */
+  background-color: #ffffff;
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px; /* espaçamento entre elementos */
+}
+
+/* ==========================
+   HEADER (LOGO + TÍTULO)
+========================== */
+.header-centro {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  width: 40%; /* 20% da largura do container */
+  height: 40%;
+  max-width: 150px; /* evita que fique gigante em telas grandes */
+}
+
+@media (max-width: 600px) {
+  .logo {
+    width: 80px; /* reduz um pouco em celular */
+  }
+}
+
+
+}
+
+.titulo {
+  color: #8200d6;
+  font-size: 32px;
+  font-weight: 700;
+  text-align: left;
+}
+
+/* ==========================
+   CAMPOS DE INPUT E TEXTAREA
+========================== */
+input,
+textarea, 
+select   {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+   margin-bottom: 20px;
+}
+
+textarea {
+  min-height: 100px;
+  resize: none; /* permite redimensionar verticalmente */
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #8200d6;
+  box-shadow: 0 0 6px rgba(130, 0, 214, 0.3);
+}
+
+/* ==========================
+   BOTÃO
+========================== */
+button {
+  background-color: #8200d6;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  width: 100%;
+}
+
+button:hover {
+  background-color: #6a00b8;
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* ==========================
+   RESPONSIVIDADE
+========================== */
+@media (max-width: 600px) {
+  .container {
+    padding: 30px 20px;
+  }
+
+  .titulo {
+    font-size: 24px;
+  }
+
+  .logo {
+    width: 95px;
+  }
+}
+
+/* ==========================
+   MENU INICIAL
+========================== */
+
+.menu-botoes {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.botao-menu {
+  text-decoration: none;
+  background-color: #8200d6;
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.botao-menu:hover {
+  background-color: #6a00b8;
+  transform: translateY(-2px);
+}

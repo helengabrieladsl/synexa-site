@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Synexa Planner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:'DM Sans',sans-serif;background:#f5f6fa;margin:0;padding:30px;}
+.container{max-width:900px;margin:auto;}
+h1{text-align:center;margin-bottom:20px;}
+.tabs{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;}
+.tab{flex:1;padding:12px;border:none;background:#e4e6f1;border-radius:8px;cursor:pointer;font-weight:600;}
+.tab.active{background:#6c5ce7;color:white;}
+.section{display:none;}
+.section.active{display:block;}
+.card{background:white;padding:15px;border-radius:10px;margin-bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+input,select,textarea,button{width:100%;padding:10px;margin:8px 0;border-radius:6px;border:1px solid #ccc;font-family:inherit;}
+button{background:#6c5ce7;color:white;border:none;cursor:pointer;}
+.info{font-size:13px;color:#636e72;}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>📅 Synexa Planner</h1>
+<div class="tabs">
+<button class="tab active" onclick="trocarAba('acoes',this)">Ações Confirmadas</button>
+<button class="tab" onclick="trocarAba('calendario',this)">Calendário</button>
+<button class="tab" onclick="trocarAba('ideias',this)">Ideias</button>
+<button class="tab" onclick="trocarAba('setores',this)">Atividades do Setor</button>
+<button class="tab" onclick="trocarAba('cadastro',this)">Cadastrar</button>
+</div>
+
+<div id="acoes" class="section active">
+<h3>Ações do mês: <span id="contadorAcoes">0</span></h3>
+<select id="filtroSetor" onchange="filtrarSetor()">
+<option value="todos">Mostrar todos os setores</option>
+<option value="Geral">Geral</option>
+<option value="Atendimento">Atendimento</option>
+<option value="Financeiro">Financeiro</option>
+<option value="Marketing">Marketing</option>
+<option value="Jurídico">Jurídico</option>
+<option value="TI">TI</option>
+<option value="Gestão">Gestão</option>
+<option value="RH">RH</option>
+</select>
+<div id="listaAcoes"></div>
+</div>
+
+<div id="calendario" class="section">
+<h3>📅 Calendário das ações</h3>
+<div id="listaCalendario"></div>
+</div>
+
+<div id="ideias" class="section">
+<h3>💡 Ideias de ações</h3>
+<div id="listaIdeias"></div>
+</div>
+
+<div id="setores" class="section">
+<h3>🏢 Atividades por setor</h3>
+<div id="listaSetores"></div>
+</div>
+
+<div id="cadastro" class="section">
+<h3>➕ Novo cadastro</h3>
+<select id="tipoCadastro" onchange="verificarTipo()">
+<option value="">Tipo de cadastro</option>
+<option value="acao">Ação Confirmada</option>
+<option value="ideia">Ideia</option>
+<option value="atividade">Atividade do Setor</option>
+</select>
+<input id="nomePessoa" placeholder="Seu nome">
+<div id="campoSenha"><input id="senha" type="password" placeholder="Senha"></div>
+<input id="titulo" placeholder="Título">
+<select id="setor">
+<option value="">Selecione o setor</option>
+<option value="Geral">Geral</option>
+<option value="Atendimento">Atendimento</option>
+<option value="Financeiro">Financeiro</option>
+<option value="Marketing">Marketing</option>
+<option value="Jurídico">Jurídico</option>
+<option value="TI">TI</option>
+<option value="Gestão">Gestão</option>
+<option value="RH">RH</option>
+</select>
+<input id="data" type="date">
+<input id="local" placeholder="Local">
+<textarea id="descricao" placeholder="Descrição"></textarea>
+<button onclick="salvar()">Salvar</button>
+</div>
+</div>
+
+<script src="planner.js"></script>
+</body>
+</html>
